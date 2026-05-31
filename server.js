@@ -1,5 +1,6 @@
 import express from 'express';
 import { authRouter } from './routes/auth.js';
+import { postRouter } from './routes/post.js';
 import session from 'express-session';
 import dotenv from 'dotenv'
 dotenv.config();
@@ -22,6 +23,7 @@ app.use(session({
 }))
 
 app.use('/api/auth', authRouter);
+app.use('/api/posts', postRouter);
 
  
 app.listen(PORT, () => { 

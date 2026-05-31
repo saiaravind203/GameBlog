@@ -3,7 +3,7 @@ import { getDBConnection } from "./database/db.js";
 async function logTable() {
   const db = await getDBConnection();
 
-  const tableName = "users";
+  const tableName = "posts";
 
   try {
     const table = await db.all(`SELECT * FROM ${tableName}`);

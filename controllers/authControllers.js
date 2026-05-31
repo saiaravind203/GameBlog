@@ -70,11 +70,16 @@ export async function authenticateUser(req, res) {
         if(!passwordMatch){
             return res.status(401).json({success: false, message: 'Invalid email or password'})
         }
+        
         req.session.user ={
             id: user.id,
             username: user.username,
             email: user.email
         }
+        // Keep a consistent session field for other controllers/middleware
+        req.session.userId = user.id;
+        // console.log('session created')
+        // console.log(req.session)
         res.status(200).json({success: true, message: 'Login successful',user: {
                 id: user.id,
                 username: user.username,
