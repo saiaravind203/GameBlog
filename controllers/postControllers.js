@@ -20,3 +20,76 @@ export async function createPost(req, res){
     }
 }
 
+export async function getPostById(req, res){
+    try{
+        const { id } = req.params;
+        const db = await getDBConnection();
+        const post = await db.get(`
+            SELECT
+                posts.*,
+                users.username
+            FROM posts
+            JOIN users
+            ON posts.user_id = users.id
+            WHERE posts.id = ?
+            `,
+            [id]);
+        if(!post){
+            res.status(404).json({success: false, message: 'Post not found'})
+        }
+        res.status(200).json({success: true, post})
+    }
+    catch(err){
+        console.error('Error fetching post', err);
+        res.status(500).json({success:false, message: 'Failed to fetch the post'})
+    }
+}
+
+export async function getAllPosts(req, res){
+    try{
+        const { platform, search, genre } = req.query;
+         
+        const db = await getDBConnection();
+        
+        let query = `
+            SELECT
+                posts.*,
+                users.username
+            FROM posts
+            JOIN users
+            ON posts.user_id = users.id
+        `
+        const params = [];
+        const conditions = [];
+        // Platform Filter
+        if (platform) {
+            conditions.push(`posts.platform = ?`);
+            params.push(platform);
+        }
+
+        // Search Filter
+        if (search) {
+            conditions.push(`posts.title LIKE ?`);
+            params.push(`%${search}%`);
+        }
+        if(genre){
+            conditions.push('LOWER(posts.genre) = LOWER(?)');
+            params.push(genre);
+        }
+
+        // Build WHERE clause dynamically
+        if (conditions.length > 0) {
+            query += ` WHERE ` + conditions.join(' AND ');
+        }
+        query += `ORDER BY posts.created_at DESC`
+
+        const posts = await db.all(query, params);
+        if(!posts || posts.length === 0){
+            return res.status(404).json({success: false, message: 'No posts found'})
+        }
+        res.status(200).json({success: true, posts, count: posts.length})
+    }catch (err){
+        console.error(`Error fetching posts`, err);
+        res.status(500).json({success: false, message: 'Failed to fetch posts'})
+    }
+}
