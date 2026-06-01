@@ -91,3 +91,21 @@ export async function authenticateUser(req, res) {
         res.status(500).json({success: false, message: 'Login failed please try again'})
     }
 }
+export function logoutUser(req, res) {
+
+    req.session.destroy((err) => {
+
+        if (err) {
+            return res.status(500).json({
+                success: false,
+                message: 'Logout failed'
+            });
+        }
+
+        return res.status(200).json({
+            success: true,
+            message: 'Logged out successfully'
+        });
+
+    });
+}

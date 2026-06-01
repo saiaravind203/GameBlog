@@ -1,6 +1,10 @@
 import express from 'express';
 import { authRouter } from './routes/auth.js';
 import { postRouter } from './routes/post.js';
+import { commentRouter } from './routes/comment.js';
+import { likeRouter } from './routes/likes.js';
+import { savedPostRouter } from './routes/savedpost.js';
+import { profileRouter } from './routes/profileroutes.js';
 import session from 'express-session';
 import dotenv from 'dotenv'
 dotenv.config();
@@ -24,7 +28,10 @@ app.use(session({
 
 app.use('/api/auth', authRouter);
 app.use('/api/posts', postRouter);
-
+app.use('/api/comments', commentRouter);
+app.use('/api/likes', likeRouter);
+app.use('/api/saved-posts', savedPostRouter);
+app.use('/api/profile', profileRouter);
  
 app.listen(PORT, () => { 
   console.log(`Server running at http://localhost:${PORT}`)

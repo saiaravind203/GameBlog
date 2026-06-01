@@ -93,3 +93,49 @@ export async function getAllPosts(req, res){
         res.status(500).json({success: false, message: 'Failed to fetch posts'})
     }
 }
+
+export async function deletePost (req, res){
+    try{
+        const {id} = req.params;
+        const userId = req.session.userId ?? req.session.user?.id;
+        const db = await getDBConnection();
+        const post = await db.get(`SELECT * FROM posts WHERE id = ?`, [id]);
+        if (!post) {
+            return res.status(404).json({
+                success: false,
+                message: 'Post not found'
+            });
+        }
+        if (post.user_id !== userId) {
+            return res.status(403).json({
+                success: false,
+                message: 'Unauthorized'
+            });
+        }
+        await db.run(
+            `DELETE FROM comments WHERE post_id = ?`,
+            [id]
+        );
+
+        await db.run(
+            `DELETE FROM likes WHERE post_id = ?`,
+            [id]
+        );
+
+        await db.run(
+            `DELETE FROM saved_posts WHERE post_id = ?`,
+            [id]
+        );
+        await db.run(
+            `
+            DELETE FROM posts
+            WHERE id = ?
+            `,
+            [id]
+        );
+        res.status(200).json({success: true, message: 'Post deleted successfully'})
+    } catch (err) {
+        console.error('Error deleting post', err);
+        res.status(500).json({success: false, message: 'Failed to delete the post'})
+    }
+}
