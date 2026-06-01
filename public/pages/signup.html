@@ -1,11 +1,91 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-</head>
-<body>
-     this is signup page
-</body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GameBlog - Sign Up</title>
+    <link rel="stylesheet" href="../css/style.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
+  </head>
+
+  <body class="auth-body">
+    <div class="auth-container">
+      <div class="auth-overlay"></div>
+
+      <div class="auth-content">
+        <div class="logo">
+          <i class="fa-solid fa-gamepad"></i>
+          <span>GameBlog</span>
+        </div>
+
+        <h1>Create Account</h1>
+
+        <p class="subtitle">Join the GameBlog community today</p>
+
+        <form id="signupForm" class="auth-card">
+          <div class="form-group">
+            <div class="input-box">
+              <i class="fa-regular fa-user"></i>
+
+              <input
+                type="text"
+                id="username"
+                placeholder="Username"
+                required
+              />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <div class="input-box">
+              <i class="fa-regular fa-envelope"></i>
+
+              <input
+                type="email"
+                id="email"
+                placeholder="Email"
+                required
+              />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <div class="input-box">
+              <i class="fa-solid fa-lock"></i>
+
+              <input
+                type="password"
+                id="password"
+                placeholder="Password"
+                required
+              />
+
+              <i class="fa-regular fa-eye password-toggle" id="togglePassword">
+              </i>
+            </div>
+          </div>
+
+          <button type="submit" class="primary-btn">Sign Up</button>
+
+          <div id="message" class="auth-message"></div>
+
+          <div class="divider">
+            <span>or</span>
+          </div>
+
+          <p class="switch-auth">
+            Already have an account?
+            <a href="./signin.html"> Sign in </a>
+          </p>
+        </form>
+      </div>
+
+      <footer>© 2026 GameBlog. All rights reserved.</footer>
+    </div>
+
+    <script src="./js/signup.js"></script>
+  </body>
 </html>

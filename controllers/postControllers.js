@@ -139,3 +139,87 @@ export async function deletePost (req, res){
         res.status(500).json({success: false, message: 'Failed to delete the post'})
     }
 }
+
+export async function updatePost(req, res) {
+
+    try {
+
+        const { id } = req.params;
+
+        const {
+            title,
+            description,
+            platform,
+            genre,
+            tags,
+            image_url
+        } = req.body;
+
+        const userId =
+            req.session.userId ??
+            req.session.user?.id;
+
+        const db = await getDBConnection();
+
+        const post = await db.get(
+            `
+            SELECT *
+            FROM posts
+            WHERE id = ?
+            `,
+            [id]
+        );
+
+        if (!post) {
+            return res.status(404).json({
+                success: false,
+                message: 'Post not found'
+            });
+        }
+
+        if (post.user_id !== userId) {
+            return res.status(403).json({
+                success: false,
+                message: 'Unauthorized'
+            });
+        }
+
+        await db.run(
+            `
+            UPDATE posts
+            SET
+                title = ?,
+                description = ?,
+                platform = ?,
+                genre = ?,
+                tags = ?,
+                image_url = ?
+            WHERE id = ?
+            `,
+            [
+                title,
+                description,
+                platform,
+                genre,
+                tags,
+                image_url,
+                id
+            ]
+        );
+
+        return res.status(200).json({
+            success: true,
+            message: 'Post updated successfully'
+        });
+
+    } catch (err) {
+
+        console.error('Update Post Error:', err);
+
+        return res.status(500).json({
+            success: false,
+            message: 'Failed to update post'
+        });
+
+    }
+}
