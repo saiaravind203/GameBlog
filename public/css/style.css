@@ -1,0 +1,388 @@
+/* =========================
+   GLOBAL RESET
+========================= */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html,
+body{
+    width:100%;
+    min-height:100%;
+    overflow-x:hidden;
+}
+
+body{
+    font-family:'Segoe UI',sans-serif;
+}
+
+/* =========================
+   AUTH BACKGROUND
+========================= */
+
+.auth-body{
+    min-height:100vh;
+
+    background:
+    linear-gradient(
+        rgba(8,8,30,0.85),
+        rgba(5,5,20,0.95)
+    ),
+    url('../images/Back_Ground.jpeg');
+
+    background-size:cover;
+    background-position:center;
+    background-repeat:no-repeat;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    color:white;
+    position:relative;
+
+    padding:20px;
+}
+
+/* =========================
+   CONTAINER
+========================= */
+
+.auth-container{
+    width:100%;
+    max-width:1400px;
+
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+
+    position:relative;
+    z-index:2;
+}
+
+/* =========================
+   CONTENT
+========================= */
+
+.auth-content{
+    width:100%;
+    max-width:550px;
+
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+
+    text-align:center;
+}
+
+/* =========================
+   LOGO
+========================= */
+
+.logo{
+    display:flex;
+    align-items:center;
+    gap:10px;
+
+    font-size:2rem;
+    font-weight:700;
+
+    margin-bottom:30px;
+}
+
+.logo img{
+    width: 60px;
+    height: auto;
+}
+
+.logo span{
+    color:#8b5cf6;
+    margin-left:-10px;
+}
+
+/* =========================
+   HEADING
+========================= */
+
+h1{
+    font-size:clamp(
+        2rem,
+        5vw,
+        4rem
+    );
+
+    margin-bottom:10px;
+}
+
+.subtitle{
+    color:#c9c9e2;
+    margin-bottom:30px;
+    font-size:1rem;
+}
+
+/* =========================
+   AUTH CARD
+========================= */
+
+.auth-card{
+    width:100%;
+    max-width:500px;
+
+    background:
+    rgba(15,15,35,0.45);
+
+    backdrop-filter:blur(18px);
+
+    border:
+    1px solid rgba(
+        255,
+        255,
+        255,
+        0.08
+    );
+
+    border-radius:24px;
+
+    padding:30px;
+
+    box-shadow:
+    0 10px 40px rgba(
+        0,
+        0,
+        0,
+        0.35
+    );
+}
+
+/* =========================
+   FORM
+========================= */
+
+.form-group{
+    text-align:left;
+    margin-bottom:20px;
+}
+
+.form-group label{
+    display:block;
+    margin-bottom:8px;
+    font-size:0.95rem;
+}
+
+.input-box{
+    display:flex;
+    align-items:center;
+
+    background:
+    rgba(
+        255,
+        255,
+        255,
+        0.04
+    );
+
+    border:
+    1px solid rgba(
+        255,
+        255,
+        255,
+        0.08
+    );
+
+    border-radius:12px;
+
+    padding:15px;
+}
+
+.input-box i{
+    color:#b5b5d1;
+}
+
+.input-box input{
+    flex:1;
+
+    margin-left:12px;
+
+    background:none;
+    border:none;
+    outline:none;
+
+    color:white;
+    font-size:1rem;
+}
+
+.input-box input::placeholder{
+    color:#8f8fa8;
+}
+
+/* =========================
+   PASSWORD TOGGLE
+========================= */
+
+.password-toggle{
+    cursor:pointer;
+    transition:0.3s ease;
+}
+
+.password-toggle:hover{
+    color:#8b5cf6;
+}
+
+/* =========================
+   OPTIONS
+========================= */
+
+.form-options{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    margin-bottom:25px;
+
+    font-size:0.9rem;
+}
+
+.form-options a{
+    color:#8b5cf6;
+    text-decoration:none;
+}
+
+.remember{
+    display:flex;
+    align-items:center;
+    gap:8px;
+}
+
+/* =========================
+   BUTTON
+========================= */
+
+.primary-btn{
+    width:100%;
+
+    border:none;
+    outline:none;
+
+    cursor:pointer;
+
+    padding:16px;
+
+    border-radius:12px;
+
+    font-size:1rem;
+    font-weight:600;
+
+    color:white;
+
+    background:
+    linear-gradient(
+        90deg,
+        #8b5cf6,
+        #6d28d9
+    );
+
+    transition:0.3s ease;
+}
+
+.primary-btn:hover{
+    transform:translateY(-2px);
+}
+
+/* =========================
+   MESSAGE
+========================= */
+
+#message{
+    margin-top:15px;
+    text-align:center;
+    color:#ff8b8b;
+}
+
+/* =========================
+   DIVIDER
+========================= */
+
+.divider{
+    margin:25px 0;
+    color:#a1a1c5;
+}
+
+/* =========================
+   SWITCH AUTH
+========================= */
+
+.switch-auth{
+    text-align:center;
+    color:#d1d1e8;
+}
+
+.switch-auth a{
+    color:#8b5cf6;
+    text-decoration:none;
+    font-weight:600;
+}
+
+/* =========================
+   FOOTER
+========================= */
+
+footer{
+    margin-top:20px;
+
+    text-align:center;
+
+    color:#999;
+    font-size:0.9rem;
+}
+
+/* =========================
+   MOBILE
+========================= */
+
+@media(max-width:768px){
+
+    .auth-body{
+        padding:15px;
+    }
+
+    .auth-card{
+        padding:25px;
+    }
+
+    .logo{
+        font-size:1.6rem;
+        margin-bottom:20px;
+    }
+
+    .subtitle{
+        margin-bottom:20px;
+    }
+
+    .form-options{
+        flex-direction:column;
+        gap:10px;
+        align-items:flex-start;
+    }
+
+}
+
+@media(max-width:480px){
+
+    .auth-card{
+        padding:20px;
+        border-radius:18px;
+    }
+
+    .input-box{
+        padding:12px;
+    }
+
+    .primary-btn{
+        padding:14px;
+    }
+
+}

@@ -109,3 +109,16 @@ export function logoutUser(req, res) {
 
     });
 }
+
+export function checkAuth(req, res) {
+    if (req.session.user) {
+        return res.status(200).json({
+            success: true,
+            user: req.session.user
+        });
+    }
+    return res.status(401).json({
+        success: false,
+        message: 'Not authenticated'
+    });
+}

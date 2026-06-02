@@ -26,6 +26,9 @@ app.use(session({
     }
 }))
 
+app.use(express.static('public'))
+
+
 app.use('/api/auth', authRouter);
 app.use('/api/posts', postRouter);
 app.use('/api/comments', commentRouter);
