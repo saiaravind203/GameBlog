@@ -3,30 +3,292 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Profile - GameBlog</title>
+    <title>GameBlog - Profile</title>
+
     <link rel="stylesheet" href="css/profile.css">
+
     <link rel="stylesheet"
     href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 </head>
-<body>
-    <div class="profile-container">
-        <header class="profile-header">
-            <button class="back-btn" onclick="window.location.href='homepage.html'">
-                <i class="fa-solid fa-arrow-left"></i> Back to Home
-            </button>
-            <h1>Profile</h1>
-        </header>
-        <div class="profile-card">
-            <div class="profile-info">
-                <label>Username:</label>
-                <p id="profileName">Loading...</p>
-            </div>
-            <div class="profile-info">
-                <label>Email:</label>
-                <p id="profileEmail">Loading...</p>
-            </div>
+
+<body class="dark-theme">
+
+<div class="profile-layout">
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <div class="logo">
+            <i class="fa-solid fa-gamepad"></i>
+            <span>GameBlog</span>
         </div>
-    </div>
-    <script src="js/profile.js"></script>
+
+        <nav>
+
+            <ul class="nav-links">
+
+                <li>
+                    <a href="homepage.html">
+                        <i class="fa-solid fa-house"></i>
+                        Home
+                    </a>
+                </li>
+
+                <li>
+                    <a href="savedposts.html">
+                        <i class="fa-regular fa-bookmark"></i>
+                        Saved Posts
+                    </a>
+                </li>
+
+                <li class="active">
+                    <a href="profile.html">
+                        <i class="fa-regular fa-user"></i>
+                        Profile
+                    </a>
+                </li>
+
+                <li>
+                    <a href="#" id="logoutBtn">
+                        <i class="fa-solid fa-right-from-bracket"></i>
+                        Logout
+                    </a>
+                </li>
+
+            </ul>
+
+        </nav>
+
+        <div class="sidebar-card">
+
+            <h3>
+                Share Your Gaming Journey
+            </h3>
+
+            <p>
+                Write reviews and connect with gamers.
+            </p>
+
+            <button
+                onclick="window.location.href='writepost.html'"
+            >
+                Write Post
+            </button>
+
+        </div>
+
+    </aside>
+
+    <!-- MAIN CONTENT -->
+
+    <main class="profile-content">
+
+        <!-- TOP HEADER -->
+
+        <header class="top-header">
+
+            <div class="search-box">
+
+                <i class="fa-solid fa-magnifying-glass"></i>
+
+                <input
+                    type="text"
+                    placeholder="Search..."
+                >
+
+            </div>
+
+            <div class="header-actions">
+
+                <button id="themeToggle">
+                    🌙
+                </button>
+
+                <button
+                    class="write-btn"
+                    onclick="window.location.href='writepost.html'"
+                >
+                    Write Post
+                </button>
+
+            </div>
+
+        </header>
+
+        <!-- PROFILE HERO -->
+
+        <section class="profile-hero">
+
+            <button class="edit-btn">
+                Edit Profile
+            </button>
+
+            <div class="profile-info">
+
+                <img
+                    src="https://i.pravatar.cc/200"
+                    alt="Profile"
+                    id="profileAvatar"
+                >
+
+                <div>
+
+                    <h1 id="username">
+                        Loading...
+                    </h1>
+
+                    <p class="role">
+                        Game Blogger
+                    </p>
+
+                    <p id="email">
+                        Loading...
+                    </p>
+
+                    <div class="profile-meta">
+
+                        <span>
+                            <i class="fa-regular fa-calendar"></i>
+                            <span id="joinedDate">
+                                Loading...
+                            </span>
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- STATS -->
+
+        <section class="stats-grid">
+
+            <div class="stat-card">
+
+                <h2 id="postsCount">
+                    0
+                </h2>
+
+                <p>Posts</p>
+
+            </div>
+
+            <div class="stat-card">
+
+                <h2 id="likesCount">
+                    0
+                </h2>
+
+                <p>Likes</p>
+
+            </div>
+
+            <div class="stat-card">
+
+                <h2 id="savedCount">
+                    0
+                </h2>
+
+                <p>Saved</p>
+
+            </div>
+
+            <div class="stat-card">
+
+                <h2 id="commentsCount">
+                    0
+                </h2>
+
+                <p>Comments</p>
+
+            </div>
+
+        </section>
+
+        <!-- ABOUT -->
+
+        <section class="info-grid">
+
+            <div class="info-card">
+
+                <h3>
+                    About Me
+                </h3>
+
+                <p>
+                    Passionate gamer and content creator sharing reviews, walkthroughs and gaming insights.
+                </p>
+
+            </div>
+
+            <div class="info-card">
+
+                <h3>
+                    Favorite Genres
+                </h3>
+
+                <div class="tags">
+
+                    <span>Action</span>
+                    <span>RPG</span>
+                    <span>Adventure</span>
+                    <span>Open World</span>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- POSTS -->
+
+        <section class="recent-posts">
+
+            <div class="section-header">
+
+                <h2>
+                    My Posts
+                </h2>
+
+            </div>
+
+            <div id="userPosts">
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+<!-- MOBILE NAV -->
+
+<nav class="mobile-nav">
+
+    <a href="homepage.html">
+        <i class="fa-solid fa-house"></i>
+    </a>
+
+    <a href="savedposts.html">
+        <i class="fa-regular fa-bookmark"></i>
+    </a>
+
+    <a href="writepost.html">
+        <i class="fa-solid fa-plus"></i>
+    </a>
+
+    <a href="profile.html">
+        <i class="fa-regular fa-user"></i>
+    </a>
+
+</nav>
+
+<script src="js/profile.js"></script>
+
 </body>
 </html>

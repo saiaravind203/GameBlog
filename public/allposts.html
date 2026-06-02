@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GameBlog - All Posts</title>
+
+    <link rel="stylesheet" href="css/allposts.css">
+
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+
+<body class="dark-theme">
+
+<div class="allposts-layout">
+
+    <!-- ======================
+         SIDEBAR
+    ======================= -->
+
+    <aside class="sidebar">
+
+        <div class="logo">
+            <i class="fa-solid fa-gamepad"></i>
+            <span>GameBlog</span>
+        </div>
+
+        <ul class="nav-links">
+
+            <li>
+                <a href="homepage.html">
+                    <i class="fa-solid fa-house"></i>
+                    Home
+                </a>
+            </li>
+
+            <li class="active">
+                <a href="allposts.html">
+                    <i class="fa-solid fa-layer-group"></i>
+                    All Posts
+                </a>
+            </li>
+
+        </ul>
+
+        <h4 class="menu-title">
+            Categories
+        </h4>
+
+        <ul class="category-links">
+
+            <li data-platform="PS5">
+                PS5
+            </li>
+
+            <li data-platform="Xbox">
+                Xbox
+            </li>
+
+            <li data-platform="Nintendo">
+                Nintendo
+            </li>
+
+            <li data-platform="PC">
+                PC
+            </li>
+
+            <li data-platform="Mobile">
+                Mobile
+            </li>
+
+        </ul>
+
+        <ul class="nav-links">
+
+            <li>
+                <a href="savedposts.html">
+                    <i class="fa-regular fa-bookmark"></i>
+                    Saved Posts
+                </a>
+            </li>
+
+            <li>
+                <a href="profile.html">
+                    <i class="fa-regular fa-user"></i>
+                    Profile
+                </a>
+            </li>
+
+            <li>
+                <a href="#" id="logoutBtn">
+                    <i class="fa-solid fa-right-from-bracket"></i>
+                    Logout
+                </a>
+            </li>
+
+        </ul>
+
+        <div class="promo-card">
+
+            <h3>
+                Discover Amazing Games
+            </h3>
+
+            <p>
+                Browse reviews, guides and gaming articles.
+            </p>
+
+            <button
+                onclick="window.location.href='writepost.html'"
+            >
+                Write Post
+            </button>
+
+        </div>
+
+    </aside>
+
+    <!-- ======================
+         MAIN CONTENT
+    ======================= -->
+
+    <main class="main-content">
+
+        <!-- HEADER -->
+
+        <header class="top-header">
+
+            <div class="search-box">
+
+                <i class="fa-solid fa-magnifying-glass"></i>
+
+                <input
+                    type="text"
+                    id="searchInput"
+                    placeholder="Search games, reviews, guides..."
+                >
+
+            </div>
+
+            <div class="header-actions">
+
+                <button id="themeToggle">
+                    🌙
+                </button>
+
+                <button
+                    class="write-btn"
+                    onclick="window.location.href='writepost.html'"
+                >
+                    Write Post
+                </button>
+
+            </div>
+
+        </header>
+
+        <!-- HERO -->
+
+        <section class="page-hero">
+
+            <h1>
+                All Posts
+            </h1>
+
+            <p>
+                Explore game reviews, walkthroughs, gaming news and community content.
+            </p>
+
+        </section>
+
+        <!-- FILTERS -->
+
+        <section class="filters-section">
+
+            <!-- Platform -->
+
+            <div class="filter-group">
+
+                <h3>
+                    Platform
+                </h3>
+
+                <div class="filters">
+
+                    <button
+                        class="filter-btn active"
+                        data-platform=""
+                    >
+                        All
+                    </button>
+
+                    <button
+                        class="filter-btn"
+                        data-platform="PS5"
+                    >
+                        PS5
+                    </button>
+
+                    <button
+                        class="filter-btn"
+                        data-platform="Xbox"
+                    >
+                        Xbox
+                    </button>
+
+                    <button
+                        class="filter-btn"
+                        data-platform="Nintendo"
+                    >
+                        Nintendo
+                    </button>
+
+                    <button
+                        class="filter-btn"
+                        data-platform="PC"
+                    >
+                        PC
+                    </button>
+
+                    <button
+                        class="filter-btn"
+                        data-platform="Mobile"
+                    >
+                        Mobile
+                    </button>
+
+                </div>
+
+            </div>
+
+            <!-- Genre -->
+
+            <div class="filter-group">
+
+                <h3>
+                    Genre
+                </h3>
+
+                <div class="filters">
+
+                    <button
+                        class="genre-btn active"
+                        data-genre=""
+                    >
+                        All
+                    </button>
+
+                    <button
+                        class="genre-btn"
+                        data-genre="Action"
+                    >
+                        Action
+                    </button>
+
+                    <button
+                        class="genre-btn"
+                        data-genre="RPG"
+                    >
+                        RPG
+                    </button>
+
+                    <button
+                        class="genre-btn"
+                        data-genre="Adventure"
+                    >
+                        Adventure
+                    </button>
+
+                    <button
+                        class="genre-btn"
+                        data-genre="Shooter"
+                    >
+                        Shooter
+                    </button>
+
+                    <button
+                        class="genre-btn"
+                        data-genre="Open World"
+                    >
+                        Open World
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- RESULTS -->
+
+        <section class="results-bar">
+
+            <div>
+
+                <h2>
+                    Results
+                </h2>
+
+                <p>
+
+                    <span id="resultsCount">
+                        0
+                    </span>
+
+                    Posts Found
+
+                </p>
+
+            </div>
+
+            <div>
+
+                <select id="sortSelect">
+
+                    <option value="latest">
+                        Latest First
+                    </option>
+
+                    <option value="oldest">
+                        Oldest First
+                    </option>
+
+                    <option value="title">
+                        Title A-Z
+                    </option>
+
+                </select>
+
+            </div>
+
+        </section>
+
+        <!-- POSTS GRID -->
+
+        <section
+            id="postsGrid"
+            class="posts-grid"
+        >
+
+        </section>
+
+    </main>
+
+    <!-- ======================
+         RIGHT SIDEBAR
+    ======================= -->
+
+    <aside class="right-sidebar">
+
+        <!-- PROFILE -->
+
+        <div class="sidebar-card">
+
+            <img
+                src="https://i.pravatar.cc/120"
+                alt="Profile"
+                class="profile-image"
+            >
+
+            <h3 id="profileName">
+                Loading...
+            </h3>
+
+            <p id="profileEmail">
+                Loading...
+            </p>
+
+        </div>
+
+        <!-- TAGS -->
+
+        <div class="sidebar-card">
+
+            <h3>
+                Popular Tags
+            </h3>
+
+            <div
+                id="popularTags"
+                class="tags"
+            >
+
+            </div>
+
+        </div>
+
+        <!-- QUICK STATS -->
+
+        <div class="sidebar-card">
+
+            <h3>
+                Community Stats
+            </h3>
+
+            <div class="community-stats">
+
+                <div>
+
+                    <strong id="totalPosts">
+                        0
+                    </strong>
+
+                    <span>
+                        Posts
+                    </span>
+
+                </div>
+
+                <div>
+
+                    <strong id="totalPlatforms">
+                        5
+                    </strong>
+
+                    <span>
+                        Platforms
+                    </span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </aside>
+
+</div>
+
+<!-- MOBILE NAV -->
+
+<nav class="mobile-nav">
+
+    <a href="homepage.html">
+        <i class="fa-solid fa-house"></i>
+    </a>
+
+    <a href="allposts.html">
+        <i class="fa-solid fa-layer-group"></i>
+    </a>
+
+    <a href="writepost.html">
+        <i class="fa-solid fa-plus"></i>
+    </a>
+
+    <a href="savedposts.html">
+        <i class="fa-regular fa-bookmark"></i>
+    </a>
+
+    <a href="profile.html">
+        <i class="fa-regular fa-user"></i>
+    </a>
+
+</nav>
+
+<script src="js/allposts.js"></script>
+
+</body>
+</html>
