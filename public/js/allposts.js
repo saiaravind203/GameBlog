@@ -2,55 +2,25 @@
    DOM ELEMENTS
 ========================== */
 
-const postsGrid =
-    document.getElementById(
-        "postsGrid"
-    );
+const postsGrid = document.getElementById("postsGrid");
 
-const searchInput =
-    document.getElementById(
-        "searchInput"
-    );
+const searchInput = document.getElementById("searchInput");
 
-const resultsCount =
-    document.getElementById(
-        "resultsCount"
-    );
+const resultsCount = document.getElementById("resultsCount");
 
-const sortSelect =
-    document.getElementById(
-        "sortSelect"
-    );
+const sortSelect = document.getElementById("sortSelect");
 
-const themeToggle =
-    document.getElementById(
-        "themeToggle"
-    );
+const themeToggle = document.getElementById("themeToggle");
 
-const logoutBtn =
-    document.getElementById(
-        "logoutBtn"
-    );
+const logoutBtn = document.getElementById("logoutBtn");
 
-const profileName =
-    document.getElementById(
-        "profileName"
-    );
+const profileName = document.getElementById("profileName");
 
-const profileEmail =
-    document.getElementById(
-        "profileEmail"
-    );
+const profileEmail = document.getElementById("profileEmail");
 
-const popularTags =
-    document.getElementById(
-        "popularTags"
-    );
+const popularTags = document.getElementById("popularTags");
 
-const totalPosts =
-    document.getElementById(
-        "totalPosts"
-    );
+const totalPosts = document.getElementById("totalPosts");
 
 /* ==========================
    FILTER STATE
@@ -66,117 +36,76 @@ let allPosts = [];
 ========================== */
 
 async function loadPosts() {
+  try {
+    let url = `/api/posts`;
 
-    try {
+    const params = new URLSearchParams();
 
-        let url =
-            `/api/posts`;
+    if (currentPlatform) {
+      params.append("platform", currentPlatform);
+    }
 
-        const params =
-            new URLSearchParams();
+    if (currentGenre) {
+      params.append("genre", currentGenre);
+    }
 
-        if(currentPlatform){
-            params.append(
-                "platform",
-                currentPlatform
-            );
-        }
+    if (currentSearch) {
+      params.append("search", currentSearch);
+    }
 
-        if(currentGenre){
-            params.append(
-                "genre",
-                currentGenre
-            );
-        }
+    if (params.toString()) {
+      url += `?${params.toString()}`;
+    }
 
-        if(currentSearch){
-            params.append(
-                "search",
-                currentSearch
-            );
-        }
+    const response = await fetch(url, {
+      credentials: "include",
+    });
 
-        if(params.toString()){
-            url +=
-            `?${params.toString()}`;
-        }
+    const data = await response.json();
 
-        const response =
-            await fetch(
-                url,
-                {
-                    credentials:
-                    "include"
-                }
-            );
+    console.log("Load posts response:", data);
 
-        const data =
-            await response.json();
+    if (!data.success) {
+      console.error("Failed to load posts:", data.message);
 
-        console.log('Load posts response:', data);
-
-        if(!data.success){
-
-            console.error('Failed to load posts:', data.message);
-
-            postsGrid.innerHTML =
-            `
+      postsGrid.innerHTML = `
             <div class="empty-state">
                 No Posts Found
             </div>
             `;
 
-            resultsCount.textContent =
-                "0";
+      resultsCount.textContent = "0";
 
-            return;
-        }
-
-        allPosts =
-            data.posts;
-
-        applySorting();
-
-        renderTags();
-
-        totalPosts.textContent =
-            allPosts.length;
-
-    }
-    catch(err){
-
-        console.error(
-            "Load Posts Error",
-            err
-        );
-
+      return;
     }
 
+    allPosts = data.posts;
+
+    applySorting();
+
+    renderTags();
+
+    totalPosts.textContent = allPosts.length;
+  } catch (err) {
+    console.error("Load Posts Error", err);
+  }
 }
 
 /* ==========================
    RENDER POSTS
 ========================== */
 
-function renderPosts(posts){
+function renderPosts(posts) {
+  postsGrid.innerHTML = "";
 
-    postsGrid.innerHTML =
-        "";
+  resultsCount.textContent = posts.length;
 
-    resultsCount.textContent =
-        posts.length;
-
-    posts.forEach(post => {
-
-        const card =
-        `
+  posts.forEach((post) => {
+    const card = `
         <div class="post-card">
 
             <img
-                src="${
-                    post.image_url ||
-                    'https://placehold.co/600x400'
-                }"
+                src="${post.image_url || "https://placehold.co/600x400"}"
                 alt="${post.title}"
             >
 
@@ -199,10 +128,7 @@ function renderPosts(posts){
                 </h3>
 
                 <p>
-                    ${
-                        post.description
-                        .substring(0,120)
-                    }...
+                    ${post.description.substring(0, 120)}...
                 </p>
 
                 <div class="post-footer">
@@ -224,393 +150,209 @@ function renderPosts(posts){
         </div>
         `;
 
-        postsGrid
-        .insertAdjacentHTML(
-            "beforeend",
-            card
-        );
-
-    });
-
+    postsGrid.insertAdjacentHTML("beforeend", card);
+  });
 }
 
 /* ==========================
    SEARCH
 ========================== */
 
-searchInput
-.addEventListener(
-    "keyup",
+searchInput.addEventListener(
+  "keyup",
 
-    () => {
+  () => {
+    currentSearch = searchInput.value.trim();
 
-        currentSearch =
-            searchInput.value.trim();
-
-        loadPosts();
-
-    }
+    loadPosts();
+  },
 );
 
 /* ==========================
    PLATFORM FILTER
 ========================== */
 
-document
-.querySelectorAll(
-    ".filter-btn"
-)
-.forEach(btn => {
+document.querySelectorAll(".filter-btn").forEach((btn) => {
+  btn.addEventListener(
+    "click",
 
-    btn.addEventListener(
-        "click",
+    () => {
+      document.querySelectorAll(".filter-btn").forEach((item) => {
+        item.classList.remove("active");
+      });
 
-        () => {
+      btn.classList.add("active");
 
-            document
-            .querySelectorAll(
-                ".filter-btn"
-            )
-            .forEach(item => {
+      currentPlatform = btn.dataset.platform;
 
-                item.classList
-                .remove(
-                    "active"
-                );
-
-            });
-
-            btn.classList
-            .add(
-                "active"
-            );
-
-            currentPlatform =
-                btn.dataset.platform;
-
-            loadPosts();
-
-        }
-    );
-
+      loadPosts();
+    },
+  );
 });
 
 /* ==========================
    GENRE FILTER
 ========================== */
 
-document
-.querySelectorAll(
-    ".genre-btn"
-)
-.forEach(btn => {
+document.querySelectorAll(".genre-btn").forEach((btn) => {
+  btn.addEventListener(
+    "click",
 
-    btn.addEventListener(
-        "click",
+    () => {
+      document.querySelectorAll(".genre-btn").forEach((item) => {
+        item.classList.remove("active");
+      });
 
-        () => {
+      btn.classList.add("active");
 
-            document
-            .querySelectorAll(
-                ".genre-btn"
-            )
-            .forEach(item => {
+      currentGenre = btn.dataset.genre;
 
-                item.classList
-                .remove(
-                    "active"
-                );
-
-            });
-
-            btn.classList
-            .add(
-                "active"
-            );
-
-            currentGenre =
-                btn.dataset.genre;
-
-            loadPosts();
-
-        }
-    );
-
+      loadPosts();
+    },
+  );
 });
 
 /* ==========================
    SORTING
 ========================== */
 
-sortSelect
-.addEventListener(
-    "change",
+sortSelect.addEventListener(
+  "change",
 
-    applySorting
+  applySorting,
 );
 
-function applySorting(){
+function applySorting() {
+  const sortValue = sortSelect.value;
 
-    const sortValue =
-        sortSelect.value;
+  let sorted = [...allPosts];
 
-    let sorted =
-        [...allPosts];
+  if (sortValue === "latest") {
+    sorted.sort((a, b) => new Date(b.created_at) - new Date(a.created_at));
+  }
 
-    if(
-        sortValue ===
-        "latest"
-    ){
+  if (sortValue === "oldest") {
+    sorted.sort((a, b) => new Date(a.created_at) - new Date(b.created_at));
+  }
 
-        sorted.sort(
-            (a,b)=>
-            new Date(
-                b.created_at
-            ) -
-            new Date(
-                a.created_at
-            )
-        );
+  if (sortValue === "title") {
+    sorted.sort((a, b) => a.title.localeCompare(b.title));
+  }
 
-    }
-
-    if(
-        sortValue ===
-        "oldest"
-    ){
-
-        sorted.sort(
-            (a,b)=>
-            new Date(
-                a.created_at
-            ) -
-            new Date(
-                b.created_at
-            )
-        );
-
-    }
-
-    if(
-        sortValue ===
-        "title"
-    ){
-
-        sorted.sort(
-            (a,b)=>
-            a.title.localeCompare(
-                b.title
-            )
-        );
-
-    }
-
-    renderPosts(
-        sorted
-    );
-
+  renderPosts(sorted);
 }
 
 /* ==========================
    PROFILE
 ========================== */
 
-async function loadProfile(){
+async function loadProfile() {
+  try {
+    const response = await fetch(`/api/profile/`, {
+      credentials: "include",
+    });
 
-    try{
+    const data = await response.json();
 
-        const response =
-            await fetch(
-                `/api/profile/`,
-                {
-                    credentials:
-                    "include"
-                }
-            );
+    console.log("Load profile response:", data);
 
-        const data =
-            await response.json();
+    if (data.success) {
+      profileName.textContent = data.user.username;
 
-        console.log('Load profile response:', data);
-
-        if(
-            data.success
-        ){
-
-            profileName.textContent =
-                data.user.username;
-
-            profileEmail.textContent =
-                data.user.email;
-
-        } else {
-
-            console.error('Failed to load profile:', data.message);
-
-        }
-
+      profileEmail.textContent = data.user.email;
+    } else {
+      console.error("Failed to load profile:", data.message);
     }
-    catch(err){
-
-        console.error(
-            'Profile load error:',
-            err
-        );
-
-    }
-
+  } catch (err) {
+    console.error("Profile load error:", err);
+  }
 }
 
 /* ==========================
    POPULAR TAGS
 ========================== */
 
-function renderTags(){
+function renderTags() {
+  popularTags.innerHTML = "";
 
-    popularTags.innerHTML =
-        "";
+  const tagsSet = new Set();
 
-    const tagsSet =
-        new Set();
+  allPosts.forEach((post) => {
+    if (post.tags) {
+      post.tags.split(",").forEach((tag) => {
+        tagsSet.add(tag.trim());
+      });
+    }
+  });
 
-    allPosts.forEach(post => {
+  [...tagsSet].slice(0, 12).forEach((tag) => {
+    popularTags.insertAdjacentHTML(
+      "beforeend",
 
-        if(post.tags){
-
-            post.tags
-            .split(",")
-            .forEach(tag => {
-
-                tagsSet.add(
-                    tag.trim()
-                );
-
-            });
-
-        }
-
-    });
-
-    [...tagsSet]
-    .slice(0,12)
-    .forEach(tag => {
-
-        popularTags
-        .insertAdjacentHTML(
-            "beforeend",
-
-            `
+      `
             <span>
                 ${tag}
             </span>
-            `
-        );
-
-    });
-
+            `,
+    );
+  });
 }
 
 /* ==========================
    THEME TOGGLE
 ========================== */
 
-const savedTheme =
-localStorage.getItem(
-    "theme"
-);
+const savedTheme = localStorage.getItem("theme");
 
-if(savedTheme){
-
-    document.body.className =
-        savedTheme;
-
+if (savedTheme) {
+  document.body.className = savedTheme;
 }
 
 updateThemeIcon();
 
-themeToggle
-.addEventListener(
-    "click",
+themeToggle.addEventListener(
+  "click",
 
-    () => {
+  () => {
+    document.body.classList.toggle("dark-theme");
 
-        document.body
-        .classList
-        .toggle(
-            "dark-theme"
-        );
+    localStorage.setItem("theme", document.body.className);
 
-        localStorage
-        .setItem(
-            "theme",
-            document.body.className
-        );
-
-        updateThemeIcon();
-
-    }
+    updateThemeIcon();
+  },
 );
 
-function updateThemeIcon(){
-
-    themeToggle.textContent =
-
-    document.body
-    .classList
-    .contains(
-        "dark-theme"
-    )
+function updateThemeIcon() {
+  themeToggle.textContent = document.body.classList.contains("dark-theme")
     ? "☀️"
     : "🌙";
-
 }
 
 /* ==========================
    LOGOUT
 ========================== */
 
-logoutBtn
-.addEventListener(
-    "click",
+logoutBtn.addEventListener(
+  "click",
 
-    async e => {
+  async (e) => {
+    e.preventDefault();
 
-        e.preventDefault();
+    try {
+      const response = await fetch(`/api/auth/signout`, {
+        method: "POST",
+        credentials: "include",
+      });
 
-        try{
+      const data = await response.json();
 
-            const response =
-                await fetch(
-                    `/api/auth/signout`,
-                    {
-                        method:"POST",
-                        credentials:
-                        "include"
-                    }
-                );
-
-            const data =
-                await response.json();
-
-            if(
-                data.success
-            ){
-
-                window.location.href =
-                    "signin.html";
-
-            }
-
-        }
-        catch(err){
-
-            console.error(
-                err
-            );
-
-        }
-
+      if (data.success) {
+        window.location.href = "signin.html";
+      }
+    } catch (err) {
+      console.error(err);
     }
+  },
 );
 
 /* ==========================

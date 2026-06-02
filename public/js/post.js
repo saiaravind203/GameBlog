@@ -3,58 +3,57 @@
 ========================== */
 
 function showNotification(title, message, type = "info") {
+  const modal = document.getElementById("notificationModal");
+  const titleEl = document.getElementById("notificationTitle");
+  const messageEl = document.getElementById("notificationMessage");
+  const icon = modal.querySelector(".notification-icon");
+  const btn = document.getElementById("notificationBtn");
 
-    const modal = document.getElementById("notificationModal");
-    const titleEl = document.getElementById("notificationTitle");
-    const messageEl = document.getElementById("notificationMessage");
-    const icon = modal.querySelector(".notification-icon");
-    const btn = document.getElementById("notificationBtn");
+  titleEl.textContent = title;
+  messageEl.textContent = message;
+
+  icon.className = "notification-icon";
+  icon.classList.add(type);
+
+  modal.classList.add("show");
+
+  btn.onclick = () => {
+    modal.classList.remove("show");
+  };
+}
+
+function showConfirmation(title, message) {
+  return new Promise((resolve) => {
+    const modal = document.getElementById("confirmationModal");
+    const titleEl = document.getElementById("confirmationTitle");
+    const messageEl = document.getElementById("confirmationMessage");
+    const yesBtn = document.getElementById("confirmYesBtn");
+    const noBtn = document.getElementById("confirmNoBtn");
 
     titleEl.textContent = title;
     messageEl.textContent = message;
 
-    icon.className = "notification-icon";
-    icon.classList.add(type);
-
     modal.classList.add("show");
 
-    btn.onclick = () => {
-        modal.classList.remove("show");
+    const cleanup = () => {
+      modal.classList.remove("show");
+      yesBtn.removeEventListener("click", handleYes);
+      noBtn.removeEventListener("click", handleNo);
     };
-}
 
-function showConfirmation(title, message) {
-    return new Promise((resolve) => {
-        const modal = document.getElementById("confirmationModal");
-        const titleEl = document.getElementById("confirmationTitle");
-        const messageEl = document.getElementById("confirmationMessage");
-        const yesBtn = document.getElementById("confirmYesBtn");
-        const noBtn = document.getElementById("confirmNoBtn");
+    const handleYes = () => {
+      cleanup();
+      resolve(true);
+    };
 
-        titleEl.textContent = title;
-        messageEl.textContent = message;
+    const handleNo = () => {
+      cleanup();
+      resolve(false);
+    };
 
-        modal.classList.add("show");
-
-        const cleanup = () => {
-            modal.classList.remove("show");
-            yesBtn.removeEventListener("click", handleYes);
-            noBtn.removeEventListener("click", handleNo);
-        };
-
-        const handleYes = () => {
-            cleanup();
-            resolve(true);
-        };
-
-        const handleNo = () => {
-            cleanup();
-            resolve(false);
-        };
-
-        yesBtn.onclick = handleYes;
-        noBtn.onclick = handleNo;
-    });
+    yesBtn.onclick = handleYes;
+    noBtn.onclick = handleNo;
+  });
 }
 
 /* ==========================
@@ -91,32 +90,23 @@ const likeCount = document.getElementById("likeCount");
 
 const saveBtn = document.getElementById("saveBtn");
 
-const commentsContainer =
-document.getElementById("commentsContainer");
+const commentsContainer = document.getElementById("commentsContainer");
 
-const commentCount =
-document.getElementById("commentCount");
+const commentCount = document.getElementById("commentCount");
 
-const commentBtn =
-document.getElementById("commentBtn");
+const commentBtn = document.getElementById("commentBtn");
 
-const commentInput =
-document.getElementById("commentInput");
+const commentInput = document.getElementById("commentInput");
 
-const relatedPosts =
-document.getElementById("relatedPosts");
+const relatedPosts = document.getElementById("relatedPosts");
 
-const themeToggle =
-document.getElementById("themeToggle");
+const themeToggle = document.getElementById("themeToggle");
 
-const logoutBtn =
-document.getElementById("logoutBtn");
+const logoutBtn = document.getElementById("logoutBtn");
 
-const editPostBtn =
-document.getElementById("editPostBtn");
+const editPostBtn = document.getElementById("editPostBtn");
 
-const deletePostBtn =
-document.getElementById("deletePostBtn");
+const deletePostBtn = document.getElementById("deletePostBtn");
 
 let currentUserId = null;
 
@@ -127,50 +117,35 @@ let currentPostUserId = null;
 ========================== */
 
 async function loadPost() {
+  try {
+    const response = await fetch(`/api/posts/${postId}`, {
+      credentials: "include",
+    });
 
-    try {
+    const data = await response.json();
 
-        const response = await fetch(
-            `/api/posts/${postId}`,
-            {
-                credentials: "include"
-            }
-        );
+    if (!data.success) {
+      showNotification("Error", "Post not found", "error");
 
-        const data = await response.json();
+      setTimeout(() => {
+        window.location.href = "homepage.html";
+      }, 1500);
 
-        if (!data.success) {
-
-            showNotification("Error", "Post not found", 'error');
-
-            setTimeout(() => {
-                window.location.href = "homepage.html";
-            }, 1500);
-
-            return;
-        }
-
-        const post = data.post;
-
-        currentPostUserId = post.user_id;
-
-        renderPost(post);
-
-        checkPostOwnership();
-
-        loadRelatedPosts(
-            post.platform,
-            post.id
-        );
-
-    } catch (err) {
-
-        console.error(
-            "Post Error",
-            err
-        );
-
+      return;
     }
+
+    const post = data.post;
+
+    currentPostUserId = post.user_id;
+
+    renderPost(post);
+
+    checkPostOwnership();
+
+    loadRelatedPosts(post.platform, post.id);
+  } catch (err) {
+    console.error("Post Error", err);
+  }
 }
 
 /* ==========================
@@ -178,61 +153,33 @@ async function loadPost() {
 ========================== */
 
 function renderPost(post) {
+  document.title = post.title;
 
-    document.title =
-        post.title;
+  postTitle.textContent = post.title;
 
-    postTitle.textContent =
-        post.title;
+  postPlatform.textContent = post.platform;
 
-    postPlatform.textContent =
-        post.platform;
+  postImage.src = post.image_url || "https://placehold.co/800x500";
 
-    postImage.src =
-        post.image_url ||
-        "https://placehold.co/800x500";
+  postDescription.innerHTML = `<p>${post.description}</p>`;
 
-    postDescription.innerHTML =
-        `<p>${post.description}</p>`;
+  authorName.textContent = post.username;
 
-    authorName.textContent =
-        post.username;
+  sidebarAuthor.textContent = post.username;
 
-    sidebarAuthor.textContent =
-        post.username;
+  createdDate.textContent = formatDate(post.created_at);
 
-    createdDate.textContent =
-        formatDate(
-            post.created_at
-        );
+  infoPlatform.textContent = post.platform;
 
-    infoPlatform.textContent =
-        post.platform;
+  infoGenre.textContent = post.genre;
 
-    infoGenre.textContent =
-        post.genre;
+  aiSummary.textContent = post.ai_summary || "AI summary not available.";
 
-    aiSummary.textContent =
-        post.ai_summary ||
-        "AI summary not available.";
+  document.getElementById("platformBreadcrumb").textContent = post.platform;
 
-    document
-        .getElementById(
-            "platformBreadcrumb"
-        )
-        .textContent =
-        post.platform;
+  document.getElementById("titleBreadcrumb").textContent = post.title;
 
-    document
-        .getElementById(
-            "titleBreadcrumb"
-        )
-        .textContent =
-        post.title;
-
-    renderTags(
-        post.tags
-    );
+  renderTags(post.tags);
 }
 
 /* ==========================
@@ -240,26 +187,21 @@ function renderPost(post) {
 ========================== */
 
 function renderTags(tags) {
+  tagsContainer.innerHTML = "";
 
-    tagsContainer.innerHTML = "";
+  if (!tags) return;
 
-    if (!tags) return;
+  tags.split(",").forEach((tag) => {
+    tagsContainer.insertAdjacentHTML(
+      "beforeend",
 
-    tags.split(",")
-        .forEach(tag => {
-
-            tagsContainer
-                .insertAdjacentHTML(
-                    "beforeend",
-
-                    `
+      `
                     <span>
                         ${tag.trim()}
                     </span>
-                    `
-                );
-
-        });
+                    `,
+    );
+  });
 }
 
 /* ==========================
@@ -267,187 +209,123 @@ function renderTags(tags) {
 ========================== */
 
 async function loadComments() {
+  try {
+    const response = await fetch(`/api/comments/post/${postId}`, {
+      credentials: "include",
+    });
 
-    try {
+    const data = await response.json();
 
-        const response =
-            await fetch(
-                `/api/comments/post/${postId}`,
-                {
-                    credentials:
-                    "include"
-                }
-            );
+    console.log("Load comments response:", data);
 
-        const data =
-            await response.json();
-
-        console.log('Load comments response:', data);
-
-        if (
-            data.success
-        ) {
-
-            renderComments(
-                data.comments
-            );
-
-        } else {
-
-            console.error('Failed to load comments:', data.message);
-
-        }
-
-    } catch (err) {
-
-        console.error(
-            err
-        );
-
+    if (data.success) {
+      renderComments(data.comments);
+    } else {
+      console.error("Failed to load comments:", data.message);
     }
+  } catch (err) {
+    console.error(err);
+  }
 }
 
-function renderComments(
-    comments
-) {
+function renderComments(comments) {
+  commentsContainer.innerHTML = "";
 
-    commentsContainer.innerHTML =
-        "";
+  commentCount.textContent = comments.length;
 
-    commentCount.textContent =
-        comments.length;
-
-    if (
-        comments.length === 0
-    ) {
-
-        commentsContainer.innerHTML =
-        `
+  if (comments.length === 0) {
+    commentsContainer.innerHTML = `
         <div class="comment">
             No comments yet.
         </div>
         `;
 
-        return;
-    }
+    return;
+  }
 
-    comments.forEach(
-        comment => {
+  comments.forEach((comment) => {
+    commentsContainer.insertAdjacentHTML(
+      "beforeend",
 
-        commentsContainer
-        .insertAdjacentHTML(
-            "beforeend",
-
-            `
+      `
             <div class="comment">
 
                 <div class="comment-header">
                     <div class="comment-author">
-                        ${
-                            comment.username
-                        }
+                        ${comment.username}
                     </div>
                     <div class="comment-date">
-                        ${
-                            formatDate(comment.created_at)
-                        }
+                        ${formatDate(comment.created_at)}
                     </div>
                 </div>
 
                 <div class="comment-text">
-                    ${
-                        comment.comment
-                    }
+                    ${comment.comment}
                 </div>
 
             </div>
-            `
-        );
-
-    });
-
+            `,
+    );
+  });
 }
 
 /* ==========================
    ADD COMMENT
 ========================== */
 
-commentBtn
-.addEventListener(
-    "click",
+commentBtn.addEventListener(
+  "click",
 
-    async () => {
+  async () => {
+    const comment = commentInput.value.trim();
 
-        const comment =
-            commentInput.value
-            .trim();
-
-        if (!comment) {
-
-            return;
-
-        }
-
-        try {
-
-            const response =
-                await fetch(
-                    `/api/comments`,
-                    {
-                        method:"POST",
-
-                        headers:{
-                            "Content-Type":
-                            "application/json"
-                        },
-
-                        credentials:
-                        "include",
-
-                        body:JSON.stringify({
-
-                            postId,
-                            comment
-
-                        })
-
-                    }
-                );
-
-            const data =
-                await response.json();
-
-            console.log('Comment response:', data);
-
-            if (
-                data.success
-            ) {
-
-                commentInput.value =
-                    "";
-
-                loadComments();
-
-                showNotification('Success', 'Comment added successfully!', 'success');
-
-            } else {
-
-                console.error('Failed to post comment:', data.message);
-                showNotification('Error', 'Failed to post comment: ' + data.message, 'error');
-
-            }
-
-        } catch (err) {
-
-            console.error(
-                'Comment error:',
-                err
-            );
-            showNotification('Error', 'Error posting comment: ' + err.message, 'error');
-
-        }
-
+    if (!comment) {
+      return;
     }
+
+    try {
+      const response = await fetch(`/api/comments`, {
+        method: "POST",
+
+        headers: {
+          "Content-Type": "application/json",
+        },
+
+        credentials: "include",
+
+        body: JSON.stringify({
+          postId,
+          comment,
+        }),
+      });
+
+      const data = await response.json();
+
+      console.log("Comment response:", data);
+
+      if (data.success) {
+        commentInput.value = "";
+
+        loadComments();
+
+        showNotification("Success", "Comment added successfully!", "success");
+      } else {
+        console.error("Failed to post comment:", data.message);
+        showNotification(
+          "Error",
+          "Failed to post comment: " + data.message,
+          "error",
+        );
+      }
+    } catch (err) {
+      console.error("Comment error:", err);
+      showNotification(
+        "Error",
+        "Error posting comment: " + err.message,
+        "error",
+      );
+    }
+  },
 );
 
 /* ==========================
@@ -455,226 +333,136 @@ commentBtn
 ========================== */
 
 async function loadLikes() {
+  try {
+    const response = await fetch(`/api/likes/${postId}`, {
+      credentials: "include",
+    });
 
-    try {
+    const data = await response.json();
 
-        const response =
-            await fetch(
-                `/api/likes/${postId}`,
-                {
-                    credentials: "include"
-                }
-            );
+    console.log("Load likes response:", data);
 
-        const data =
-            await response.json();
-
-        console.log('Load likes response:', data);
-
-        if (
-            data.success
-        ) {
-
-            likeCount.textContent =
-                data.totalLikes || 0;
-
-        } else {
-
-            console.error('Failed to load likes:', data.message);
-
-        }
-
-    } catch (err) {
-
-        console.error('Load likes error:', err);
-
+    if (data.success) {
+      likeCount.textContent = data.totalLikes || 0;
+    } else {
+      console.error("Failed to load likes:", data.message);
     }
-
+  } catch (err) {
+    console.error("Load likes error:", err);
+  }
 }
 
-likeBtn
-.addEventListener(
-    "click",
+likeBtn.addEventListener(
+  "click",
 
-    async () => {
+  async () => {
+    try {
+      const response = await fetch(`/api/likes/toggle`, {
+        method: "POST",
 
-        try {
+        headers: {
+          "Content-Type": "application/json",
+        },
 
-            const response =
-                await fetch(
-                    `/api/likes/toggle`,
-                    {
-                        method:"POST",
+        credentials: "include",
 
-                        headers:{
-                            "Content-Type":
-                            "application/json"
-                        },
+        body: JSON.stringify({
+          postId,
+        }),
+      });
 
-                        credentials:
-                        "include",
+      const data = await response.json();
 
-                        body:JSON.stringify({
+      console.log("Like toggle response:", data);
 
-                            postId
-
-                        })
-
-                    }
-                );
-
-            const data =
-                await response.json();
-
-            console.log('Like toggle response:', data);
-
-            if (
-                data.success
-            ) {
-
-                loadLikes();
-                alert(data.message);
-
-            } else {
-
-                console.error('Like toggle failed:', data.message);
-                alert('Failed to toggle like: ' + data.message);
-
-            }
-
-        } catch (err) {
-
-            console.error('Like error:', err);
-            alert('Error toggling like: ' + err.message);
-
-        }
-
+      if (data.success) {
+        loadLikes();
+        alert(data.message);
+      } else {
+        console.error("Like toggle failed:", data.message);
+        alert("Failed to toggle like: " + data.message);
+      }
+    } catch (err) {
+      console.error("Like error:", err);
+      alert("Error toggling like: " + err.message);
     }
+  },
 );
 
 /* ==========================
    SAVE POST
 ========================== */
 
-saveBtn
-.addEventListener(
-    "click",
+saveBtn.addEventListener(
+  "click",
 
-    async () => {
+  async () => {
+    try {
+      const response = await fetch(`/api/saved-posts/toggle`, {
+        method: "POST",
 
-        try {
+        headers: {
+          "Content-Type": "application/json",
+        },
 
-            const response =
-                await fetch(
-                    `/api/saved-posts/toggle`,
-                    {
-                        method:"POST",
+        credentials: "include",
 
-                        headers:{
-                            "Content-Type":
-                            "application/json"
-                        },
+        body: JSON.stringify({
+          postId,
+        }),
+      });
 
-                        credentials:
-                        "include",
+      const data = await response.json();
 
-                        body:JSON.stringify({
+      console.log("Save post response:", data);
 
-                            postId
-
-                        })
-
-                    }
-                );
-
-            const data =
-                await response.json();
-
-            console.log('Save post response:', data);
-
-            if (
-                data.success
-            ) {
-
-                showNotification('Success', data.message, 'success');
-
-            } else {
-
-                console.error('Save post failed:', data.message);
-                showNotification('Error', 'Failed to save post: ' + data.message, 'error');
-
-            }
-
-        } catch (err) {
-
-            console.error('Save error:', err);
-            showNotification('Error', 'Error saving post: ' + err.message, 'error');
-
-        }
-
+      if (data.success) {
+        showNotification("Success", data.message, "success");
+      } else {
+        console.error("Save post failed:", data.message);
+        showNotification(
+          "Error",
+          "Failed to save post: " + data.message,
+          "error",
+        );
+      }
+    } catch (err) {
+      console.error("Save error:", err);
+      showNotification("Error", "Error saving post: " + err.message, "error");
     }
+  },
 );
 
 /* ==========================
    RELATED POSTS
 ========================== */
 
-async function loadRelatedPosts(
-    platform,
-    currentPostId
-) {
+async function loadRelatedPosts(platform, currentPostId) {
+  try {
+    const response = await fetch(`/api/posts?platform=${platform}`, {
+      credentials: "include",
+    });
 
-    try {
+    const data = await response.json();
 
-        const response =
-            await fetch(
-                `/api/posts?platform=${platform}`,
-                {
-                    credentials: "include"
-                }
-            );
+    if (data.success) {
+      const filtered = data.posts.filter((post) => post.id != currentPostId);
 
-        const data =
-            await response.json();
-
-        if (
-            data.success
-        ) {
-
-            const filtered =
-            data.posts.filter(
-                post =>
-                post.id !=
-                currentPostId
-            );
-
-            renderRelatedPosts(
-                filtered.slice(0,3)
-            );
-
-        }
-
-    } catch (err) {
-
-        console.error(err);
-
+      renderRelatedPosts(filtered.slice(0, 3));
     }
+  } catch (err) {
+    console.error(err);
+  }
 }
 
-function renderRelatedPosts(
-    posts
-) {
+function renderRelatedPosts(posts) {
+  relatedPosts.innerHTML = "";
 
-    relatedPosts.innerHTML =
-        "";
+  posts.forEach((post) => {
+    relatedPosts.insertAdjacentHTML(
+      "beforeend",
 
-    posts.forEach(post => {
-
-        relatedPosts
-        .insertAdjacentHTML(
-            "beforeend",
-
-            `
+      `
             <a
             href="
             post.html?id=${post.id}
@@ -683,10 +471,7 @@ function renderRelatedPosts(
             >
 
                 <img
-                    src="${
-                        post.image_url ||
-                        'https://placehold.co/100'
-                    }"
+                    src="${post.image_url || "https://placehold.co/100"}"
                 >
 
                 <div>
@@ -702,62 +487,37 @@ function renderRelatedPosts(
                 </div>
 
             </a>
-            `
-        );
-
-    });
-
+            `,
+    );
+  });
 }
 
 /* ==========================
    THEME
 ========================== */
 
-const savedTheme =
-localStorage.getItem(
-    "theme"
-);
+const savedTheme = localStorage.getItem("theme");
 
-if(savedTheme){
-
-    document.body.className =
-        savedTheme;
+if (savedTheme) {
+  document.body.className = savedTheme;
 }
 
 updateThemeIcon();
 
-themeToggle
-.addEventListener(
-    "click",
+themeToggle.addEventListener(
+  "click",
 
-    () => {
+  () => {
+    document.body.classList.toggle("dark-theme");
 
-        document.body
-        .classList
-        .toggle(
-            "dark-theme"
-        );
+    localStorage.setItem("theme", document.body.className);
 
-        localStorage
-        .setItem(
-            "theme",
-            document.body.className
-        );
-
-        updateThemeIcon();
-
-    }
+    updateThemeIcon();
+  },
 );
 
-function updateThemeIcon(){
-
-    themeToggle.textContent =
-
-    document.body
-    .classList
-    .contains(
-        "dark-theme"
-    )
+function updateThemeIcon() {
+  themeToggle.textContent = document.body.classList.contains("dark-theme")
     ? "☀️"
     : "🌙";
 }
@@ -766,68 +526,41 @@ function updateThemeIcon(){
    LOGOUT
 ========================== */
 
-logoutBtn
-.addEventListener(
-    "click",
+logoutBtn.addEventListener(
+  "click",
 
-    async e => {
+  async (e) => {
+    e.preventDefault();
 
-        e.preventDefault();
+    try {
+      const response = await fetch(`/api/auth/signout`, {
+        method: "POST",
+        credentials: "include",
+      });
 
-        try {
+      const data = await response.json();
 
-            const response =
-                await fetch(
-                    `/api/auth/signout`,
-                    {
-                        method:"POST",
-                        credentials:"include"
-                    }
-                );
-
-            const data =
-                await response.json();
-
-            if (
-                data.success
-            ) {
-
-                window.location.href =
-                    "signin.html";
-
-            }
-
-        } catch(err){
-
-            console.error(err);
-
-        }
-
+      if (data.success) {
+        window.location.href = "signin.html";
+      }
+    } catch (err) {
+      console.error(err);
     }
+  },
 );
 
 /* ==========================
    HELPERS
 ========================== */
 
-function formatDate(
-    dateString
-){
+function formatDate(dateString) {
+  const date = new Date(dateString);
 
-    const date =
-        new Date(
-            dateString
-        );
-
-    return date
-        .toLocaleDateString(
-            "en-US",
-            {
-                year:"numeric",
-                month:"short",
-                day:"numeric"
-            }
-        );
+  return date.toLocaleDateString("en-US", {
+    year: "numeric",
+    month: "short",
+    day: "numeric",
+  });
 }
 
 /* ==========================
@@ -835,115 +568,86 @@ function formatDate(
 ========================== */
 
 async function checkPostOwnership() {
+  try {
+    const response = await fetch(`/api/auth/me`, {
+      credentials: "include",
+    });
 
-    try {
+    const data = await response.json();
 
-        const response =
-            await fetch(
-                `/api/auth/me`,
-                {
-                    credentials: "include"
-                }
-            );
+    if (data.success) {
+      currentUserId = data.user.id;
 
-        const data =
-            await response.json();
+      if (currentUserId === currentPostUserId) {
+        editPostBtn.style.display = "flex";
 
-        if (data.success) {
-
-            currentUserId = data.user.id;
-
-            if (currentUserId === currentPostUserId) {
-
-                editPostBtn.style.display = "flex";
-
-                deletePostBtn.style.display = "flex";
-
-            }
-
-        }
-
-    } catch (err) {
-
-        console.error('Auth check error:', err);
-
+        deletePostBtn.style.display = "flex";
+      }
     }
-
+  } catch (err) {
+    console.error("Auth check error:", err);
+  }
 }
 
 /* ==========================
    EDIT POST
 ========================== */
 
-editPostBtn
-.addEventListener(
-    "click",
+editPostBtn.addEventListener(
+  "click",
 
-    () => {
-
-        window.location.href =
-            `writepost.html?edit=${postId}`;
-
-    }
+  () => {
+    window.location.href = `writepost.html?edit=${postId}`;
+  },
 );
 
 /* ==========================
    DELETE POST
 ========================== */
 
-deletePostBtn
-.addEventListener(
-    "click",
+deletePostBtn.addEventListener(
+  "click",
 
-    async () => {
+  async () => {
+    const confirmed = await showConfirmation(
+      "Delete Post",
+      "Are you sure you want to delete this post?",
+    );
 
-        const confirmed = await showConfirmation("Delete Post", "Are you sure you want to delete this post?");
+    if (!confirmed) return;
 
+    try {
+      const response = await fetch(`/api/posts/${postId}`, {
+        method: "DELETE",
 
-        if (!confirmed) return;
+        credentials: "include",
+      });
 
-        try {
+      const data = await response.json();
 
-            const response =
-                await fetch(
-                    `/api/posts/${postId}`,
-                    {
-                        method: "DELETE",
+      console.log("Delete response:", data);
 
-                        credentials: "include"
-                    }
-                );
+      if (data.success) {
+        showNotification("Success", "Post deleted successfully", "success");
 
-            const data =
-                await response.json();
+        setTimeout(() => {
+          window.location.href = "homepage.html";
+        }, 1500);
+      } else {
+        console.error("Delete failed:", data.message);
 
-            console.log('Delete response:', data);
+        showNotification(
+          "Error",
+          "Failed to delete post: " + data.message,
+          "error",
+        );
+      }
+    } catch (err) {
+      console.error("Delete error:", err);
 
-            if (data.success) {
-
-                showNotification('Success', 'Post deleted successfully', 'success');
-
-                setTimeout(() => {
-                    window.location.href = "homepage.html";
-                }, 1500);
-
-            } else {
-
-                console.error('Delete failed:', data.message);
-
-                showNotification('Error', 'Failed to delete post: ' + data.message, 'error');
-
-            }
-
-        } catch (err) {
-
-            console.error('Delete error:', err);
-
-            showNotification('Error', 'Error deleting post: ' + err.message, 'error');
-
-        }
-
+      showNotification("Error", "Error deleting post: " + err.message, "error");
     }
+  },
 );
 
 /* ==========================
