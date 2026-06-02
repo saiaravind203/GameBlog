@@ -258,52 +258,34 @@ async function loadProfile(){
     }
 
 }
-
 /* ==========================
    THEME
 ========================== */
 
-const savedTheme =
-localStorage.getItem("theme");
+const savedTheme = localStorage.getItem("theme");
 
-if(savedTheme){
-
-    document.body.className =
-    savedTheme;
-
+if (savedTheme) {
+  document.body.className = savedTheme;
 }
 
 updateThemeIcon();
 
 themeToggle.addEventListener(
-    "click",
+  "click",
 
-    () => {
+  () => {
+    document.body.classList.toggle("dark-theme");
 
-        document.body
-        .classList
-        .toggle("dark-theme");
+    localStorage.setItem("theme", document.body.className);
 
-        localStorage.setItem(
-            "theme",
-            document.body.className
-        );
-
-        updateThemeIcon();
-
-    }
+    updateThemeIcon();
+  },
 );
 
-function updateThemeIcon(){
-
-    themeToggle.textContent =
-
-    document.body
-    .classList
-    .contains("dark-theme")
+function updateThemeIcon() {
+  themeToggle.textContent = document.body.classList.contains("dark-theme")
     ? "☀️"
     : "🌙";
-
 }
 
 /* ==========================

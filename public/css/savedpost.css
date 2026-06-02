@@ -146,6 +146,8 @@ body{
     border:none;
     border-radius:50%;
     cursor:pointer;
+    background:var(--card);
+
 }
 
 .write-btn{
