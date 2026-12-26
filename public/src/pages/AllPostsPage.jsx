@@ -27,7 +27,7 @@ export default function AllPostsPage({ dark, onToggleTheme }) {
   if (genre) query.set("genre", genre);
   if (search) query.set("search", search);
 
-  const { posts, loading } = usePosts("/posts", query.toString());
+  const { posts, loading, error } = usePosts("/posts", query.toString());
   const sortedPosts = useMemo(
     () =>
       [...posts].sort((a, b) => {
@@ -102,6 +102,8 @@ export default function AllPostsPage({ dark, onToggleTheme }) {
 
         {loading ? (
           <LoadingState />
+        ) : error ? (
+          <EmptyState title="Couldn’t load stories" detail={error} />
         ) : sortedPosts.length > 0 ? (
           <div className="post-grid">
             {sortedPosts.map((post) => (
