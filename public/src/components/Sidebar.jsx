@@ -11,6 +11,7 @@ import LoginRoundedIcon from "@mui/icons-material/LoginRounded";
 import LogoutRoundedIcon from "@mui/icons-material/LogoutRounded";
 import AddRoundedIcon from "@mui/icons-material/AddRounded";
 import ArrowOutwardRoundedIcon from "@mui/icons-material/ArrowOutwardRounded";
+import gameControllerImage from "../../images/game-controller.png";
 import { useProfile } from "../hooks/useProfile";
 import { signOut } from "../lib/api";
 
@@ -62,11 +63,7 @@ export default function Sidebar({ dark, onToggleTheme }) {
     <>
       <aside className="sidebar flex flex-col">
         <Link to="/" className="brand">
-          <img
-            className="brand-mark"
-            src="/images/game-controller.png"
-            alt=""
-          />
+          <img className="brand-mark" src={gameControllerImage} alt="" />
           <span>
             Game<span className="accent-text">Blog</span>
           </span>

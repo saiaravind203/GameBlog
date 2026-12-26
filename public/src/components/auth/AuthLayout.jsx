@@ -1,12 +1,13 @@
 import { Link } from "react-router-dom";
 import SiteFooter from "../SiteFooter";
+import gameControllerImage from "../../../images/game-controller.png";
 
 export default function AuthLayout({ title, subtitle, children }) {
   return (
     <main className="auth-page">
       <div className="auth-backdrop" />
       <Link className="brand auth-brand" to="/">
-        <img className="brand-mark" src="/images/game-controller.png" alt="" />
+        <img className="brand-mark" src={gameControllerImage} alt="" />
         <span>
           Game<span className="accent-text">Blog</span>
         </span>
