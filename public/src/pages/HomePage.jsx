@@ -13,13 +13,15 @@ import { shortText } from "../lib/api";
 const platforms = ["PS5", "Xbox", "Nintendo", "PC", "Mobile"];
 
 export default function HomePage({ dark, onToggleTheme }) {
-  const { posts, loading } = usePosts("/posts");
+  const { posts, loading, error } = usePosts("/posts");
   const [platform, setPlatform] = useState("");
   const [search, setSearch] = useState("");
   const filteredPosts = useMemo(
     () =>
       posts.filter((post) => {
-        const matchesPlatform = !platform || post.platform === platform;
+        const matchesPlatform =
+          !platform ||
+          post.platform?.trim().toLowerCase() === platform.toLowerCase();
         const content = `${post.title} ${post.description} ${post.tags}`;
         return (
           matchesPlatform &&
@@ -113,6 +115,8 @@ export default function HomePage({ dark, onToggleTheme }) {
 
         {loading ? (
           <LoadingState />
+        ) : error ? (
+          <EmptyState title="Couldn’t load stories" detail={error} />
         ) : filteredPosts.length === 0 ? (
           <EmptyState
             title="No stories yet"

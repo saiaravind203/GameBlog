@@ -91,7 +91,7 @@ export async function getAllPosts(req, res) {
     const conditions = [];
     // Platform Filter
     if (platform) {
-      conditions.push(`posts.platform = ?`);
+      conditions.push(`LOWER(TRIM(posts.platform)) = LOWER(TRIM(?))`);
       params.push(platform);
     }
 
@@ -101,7 +101,7 @@ export async function getAllPosts(req, res) {
       params.push(`%${search}%`);
     }
     if (genre) {
-      conditions.push("LOWER(posts.genre) = LOWER(?)");
+      conditions.push("LOWER(TRIM(posts.genre)) = LOWER(TRIM(?))");
       params.push(genre);
     }
 
@@ -112,12 +112,7 @@ export async function getAllPosts(req, res) {
     query += `ORDER BY posts.created_at DESC`;
 
     const posts = await db.all(query, params);
-    if (!posts || posts.length === 0) {
-      return res
-        .status(404)
-        .json({ success: false, message: "No posts found" });
-    }
-    res.status(200).json({ success: true, posts, count: posts.length });
+    return res.status(200).json({ success: true, posts, count: posts.length });
   } catch (err) {
     console.error(`Error fetching posts`, err);
     res.status(500).json({ success: false, message: "Failed to fetch posts" });
