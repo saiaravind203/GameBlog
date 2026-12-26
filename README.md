@@ -1,373 +1,119 @@
-# 🎮 GameBlog — Modern Gaming Blog Platform
+# GameBlog
 
-GameBlog is a modern full-stack gaming blog platform where users can explore, create, save, and interact with game-related posts. The application is built using HTML, CSS, JavaScript, Node.js, Express.js, and SQLite3.
+GameBlog is a gaming community blog for reading and sharing reviews, guides, and stories. It has a React and Tailwind CSS frontend, an Express API, and a Supabase Postgres database.
 
-The platform provides a clean and responsive gaming-inspired UI with features like authentication, game posts, comments, likes, saved posts, and AI-generated summaries.
+## Features
 
----
+- Browse, search, and filter gaming posts
+- Register and sign in with bcrypt password hashing
+- Create, edit, and delete your posts
+- Comment on, like, and save stories
+- View profiles and saved posts
+- Responsive desktop and mobile navigation
+- Dark and light themes
 
-# 🚀 Features
+## Stack
 
-## 🔐 Authentication
+- React, Vite, Tailwind CSS, Material UI icons
+- Node.js and Express
+- Supabase Postgres through the `pg` driver
+- PostgreSQL-backed Express sessions
+- Netlify Functions for the API
 
-* User Signup
-* User Signin
-* Session Authentication
-* Password Hashing using bcrypt
+## Project layout
 
----
-
-## 📝 Game Posts
-
-* Create Game Posts
-* View All Posts
-* View Single Post
-* Edit Posts
-* Delete Posts
-
----
-
-## 🎮 Game Categories
-
-Filter games by:
-
-* PS5
-* Xbox
-* Nintendo
-* PC
-* Mobile
-
----
-
-## 💬 Comments System
-
-* Add Comments
-* View Comments
-* Delete Comments
-
----
-
-## ❤️ Like System
-
-* Like Posts
-* Unlike Posts
-* Prevent Duplicate Likes
-
----
-
-## 🔖 Saved Posts
-
-* Save Posts
-* Remove Saved Posts
-* View Saved Posts
-
----
-
-## 🤖 AI Features
-
-* AI Generated Post Summary
-* Smart Gaming Content Preview
-
----
-
-## 📱 Responsive UI
-
-* Desktop Design
-* Mobile Design
-* Modern Gaming Dashboard UI
-
----
-
-# 🛠️ Tech Stack
-
-## Frontend
-
-* HTML5
-* CSS3
-* JavaScript
-
-## Backend
-
-* Node.js
-* Express.js
-
-## Database
-
-* SQLite3
-
-## Tools
-
-* Postman
-* Nodemon
-* Git & GitHub
-
----
-
-# 📂 Project Structure
-
-```txt
-gameblog/
-│
-├── public/
-│   │
-│   ├── pages/
-│   │   ├── homepage.html
-│   │   ├── post.html
-│   │   ├── profile.html
-│   │   ├── signin.html
-│   │   ├── signup.html
-│   │   ├── savedposts.html
-│   │   └── writepost.html
-│   │
-│   ├── css/
-│   │   └── style.css
-│   │
-│   ├── js/
-│   │   ├── home.js
-│   │   ├── post.js
-│   │   ├── profile.js
-│   │   ├── auth.js
-│   │   └── writepost.js
-│   │
-│   └── images/
-│
-├── controllers/
-├── database/
-│   ├── db.js
-│   └── schema.sql
-│
-├── middleware/
-├── routes/
-│
-├── .env
-├── .gitignore
-├── app.js
-├── package.json
-└── blog.db
+```text
+app.js                       Express API app factory
+controllers/                 Request handlers and database queries
+database/db.js               Supabase Postgres connection and query adapter
+middleware/                  Authentication middleware
+netlify/functions/api.js     Serverless Express entry point
+public/index.html            Vite HTML entry
+public/src/                  React app, components, pages, styles
+routes/                      Express API routes
+scripts/setup-supabase.js    Creates the Supabase schema
+supabase/schema.sql          App tables and indexes
+netlify.toml                 Netlify build, function, and routing config
+vite.config.js               Vite and Tailwind configuration
+server.js                    Local Express server
 ```
 
----
+The previous SQLite data has been copied to Supabase. The local SQLite database and its one-off migration script are no longer part of this project.
 
-# ⚙️ Installation
+## Local setup
 
-## 1️⃣ Clone Repository
+Install dependencies:
 
-```bash
-git clone https://github.com/yourusername/gameblog.git
-```
-
----
-
-## 2️⃣ Navigate Into Project
-
-```bash
-cd gameblog
-```
-
----
-
-## 3️⃣ Install Dependencies
-
-```bash
+```sh
 npm install
 ```
 
----
+Create a local environment file and fill in the values:
 
-# 📦 Required Packages
-
-```bash
-npm install express sqlite3 bcrypt express-session dotenv
+```sh
+cp .env.example .env
 ```
 
----
+Set:
 
-# 🛠️ Development Dependency
+- `DATABASE_URL` to the Supabase **Transaction pooler** connection string from the project’s **Connect** panel.
+- `SESSION_SECRET` to a long random value of at least 32 characters.
 
-```bash
-npm install --save-dev nodemon
+Keep `.env` private. Don’t put database credentials in frontend variables such as `VITE_*` or commit the file.
+
+Create or update the database tables when needed:
+
+```sh
+npm run db:supabase:setup
 ```
 
----
+Start the local frontend and API:
 
-# ▶️ Run Project
-
-```bash
+```sh
 npm run dev
 ```
 
-Server will run on:
+Open `http://localhost:5173`. Local development uses the configured Supabase database, so changes made while testing are saved there.
 
-```txt
-http://localhost:3000
+To build the frontend:
+
+```sh
+npm run build
 ```
 
----
+To build and serve the frontend through the local Express server:
 
-# 🧩 Database Tables
-
-## Users Table
-
-Stores:
-
-* user authentication
-* profile details
-
----
-
-## Posts Table
-
-Stores:
-
-* game blog posts
-* categories
-* genres
-* tags
-* AI summaries
-
----
-
-## Comments Table
-
-Stores:
-
-* post comments
-
----
-
-## Likes Table
-
-Stores:
-
-* liked posts by users
-
----
-
-## Saved Posts Table
-
-Stores:
-
-* bookmarked posts
-
----
-
-# 🔗 Database Relationships
-
-```txt
-users
-   │
-   ├── posts
-   │      │
-   │      ├── comments
-   │      ├── likes
-   │      └── saved_posts
-   │
-   ├── comments
-   ├── likes
-   └── saved_posts
+```sh
+npm start
 ```
 
----
+## Netlify deployment
 
-# 🔥 Main Pages
+The repository includes `netlify.toml` with these settings:
 
-* Homepage
-* Single Post Page
-* Profile Page
-* Saved Posts Page
-* Signin Page
-* Signup Page
-* Write Post Page
+- Build command: `npm run build`
+- Publish directory: `dist`
+- Functions directory: `netlify/functions`
+- `/api/*` routes: forwarded to the Express function
+- Other routes: served by the React single-page app
 
----
+To deploy:
 
-# 📌 API Features
+1. Push the project to your Git provider and import the repository in Netlify.
+2. Add `DATABASE_URL` and `SESSION_SECRET` in **Site configuration → Environment variables**. Set them for production and deploy previews as needed.
+3. Deploy the site and verify sign-in, post creation, comments, likes, saves, and profile pages.
 
-## Authentication APIs
+The API uses the Postgres connection string on the server only. The `user_sessions` table is created automatically by the session store when the API first runs.
 
-* Signup
-* Signin
-* Logout
+## API routes
 
----
+- `/api/auth` — sign up, sign in, sign out, and check authentication
+- `/api/posts` — list, read, create, edit, and delete posts
+- `/api/comments` — create and list comments
+- `/api/likes` — toggle likes and read like state
+- `/api/saved-posts` — toggle and list saved posts
+- `/api/profile` — current profile and profile statistics
 
-## Posts APIs
+## License
 
-* Get Posts
-* Create Post
-* Update Post
-* Delete Post
-
----
-
-## Comment APIs
-
-* Add Comment
-* Delete Comment
-
----
-
-## Like APIs
-
-* Toggle Like
-
----
-
-## Saved APIs
-
-* Save Post
-* Remove Saved Post
-
----
-
-# 🎨 UI Features
-
-* Gaming Inspired Design
-* Dark Purple Theme
-* Responsive Layout
-* Interactive Cards
-* Platform Filters
-* Clean Navigation
-
----
-
-# 📱 Responsive Design
-
-The application is fully responsive and optimized for:
-
-* Desktop
-* Tablet
-* Mobile Devices
-
----
-
-# 🔒 Security Features
-
-* Password Hashing
-* Protected Routes
-* Environment Variables
-* Session Authentication
-
----
-
-# 🚀 Future Improvements
-
-* AI Game Recommendation
-* Rich Text Editor
-* Notifications
-* User Followers
-* Real-Time Comments
-* Dark/Light Theme Toggle
-* Multiplayer Community Forums
-
----
-
-# 👨‍💻 Author
-
-Built with passion by Sai Aravind.
-
----
-
-# 📄 License
-
-This project is licensed under the MIT License.
+MIT
