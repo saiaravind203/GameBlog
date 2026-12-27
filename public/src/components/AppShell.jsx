@@ -31,9 +31,9 @@ export default function AppShell({
           </div>
         </header>
         {children}
+        {rightRail && <aside className="right-rail">{rightRail}</aside>}
         <SiteFooter />
       </main>
-      {rightRail && <aside className="right-rail">{rightRail}</aside>}
       <MobileNav />
     </div>
   );
