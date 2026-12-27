@@ -8,7 +8,7 @@ import AutoAwesomeRoundedIcon from "@mui/icons-material/AutoAwesomeRounded";
 import AddRoundedIcon from "@mui/icons-material/AddRounded";
 import ArrowOutwardRoundedIcon from "@mui/icons-material/ArrowOutwardRounded";
 import AppShell from "../components/AppShell";
-import { EmptyState, LoadingState } from "../components/Feedback";
+import { EmptyState, LoadingState, LoadingProfileState } from "../components/Feedback";
 import PageRail from "../components/PageRail";
 import PostCard from "../components/PostCard";
 import { formatDate, get } from "../lib/api";
@@ -60,7 +60,13 @@ export default function ProfilePage({ dark, onToggleTheme }) {
   }, []);
 
   if (signedOut) return <Navigate to="/signin" replace />;
-
+  if (loading) {
+    return (
+      <AppShell title="Profile" dark={dark} onToggleTheme={onToggleTheme}>
+        <LoadingProfileState />
+      </AppShell>
+    );
+  }
   const rightRail = (
     <>
       <section className="rail-card">

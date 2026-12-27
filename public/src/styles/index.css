@@ -372,13 +372,19 @@ html:not(.dark) .sidebar-promo {
   width: 286px;
   height: 100vh;
   height: 100dvh;
-  overflow: hidden;
+  min-height: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
   border-left: 1px solid var(--line);
   background: color-mix(in srgb, var(--panel) 55%, var(--page));
   padding: 116px 21px 28px;
   display: flex;
   flex-direction: column;
   gap: 15px;
+}
+.right-rail > * {
+  flex: 0 0 auto;
+  min-width: 0;
 }
 .site-footer {
   width: 100%;
@@ -493,14 +499,17 @@ html:not(.dark) .sidebar-promo {
 .rail-pick span:last-child {
   display: grid;
   gap: 3px;
+  min-width: 0;
 }
 .rail-pick strong {
   font-size: 11px;
   line-height: 1.45;
+  overflow-wrap: anywhere;
 }
 .rail-pick small {
   color: var(--muted);
   font-size: 10px;
+  overflow-wrap: anywhere;
 }
 .rail-callout {
   padding: 17px;
@@ -1818,7 +1827,7 @@ html:not(.dark) .sidebar-promo {
     font-size: 11px;
   }
   .right-rail {
-    padding: 103px 15px 16px;
+    padding: 50px 15px 16px;
     gap: 10px;
   }
   .right-rail .rail-card {
@@ -1930,7 +1939,7 @@ html:not(.dark) .sidebar-promo {
     font-size: 11px;
   }
   .right-rail {
-    padding-top: 88px;
+    padding-top: 10px;
   }
   .right-rail .tags-rail {
     display: none;
@@ -1939,15 +1948,32 @@ html:not(.dark) .sidebar-promo {
     display: none;
   }
 }
-@media (max-width: 1230px) {
+@media (max-width: 1400px) {
   .app-shell {
     grid-template-columns: 225px minmax(0, 1fr);
   }
   .sidebar {
     width: 225px;
   }
+  .app-main {
+    grid-column: 2;
+    grid-row: 1;
+  }
   .right-rail {
-    display: none;
+    position: static;
+    width: min(100%, 1050px);
+    height: auto;
+    max-height: none;
+    overflow: visible;
+    padding: 24px 31px 32px;
+    margin: 24px auto 0;
+    border-top: 1px solid var(--line);
+    border-left: 0;
+    background: transparent;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+    align-content: start;
+    align-items: start;
   }
   .app-main {
     padding-left: 31px;
@@ -1965,6 +1991,12 @@ html:not(.dark) .sidebar-promo {
   .app-main {
     min-height: 100dvh;
     padding: 0 16px 45px;
+  }
+  .right-rail {
+    width: 100%;
+    padding: 20px 16px 30px;
+    margin-top: 20px;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
   }
   .topbar {
     height: 74px;
@@ -2151,6 +2183,10 @@ html:not(.dark) .sidebar-promo {
 }
 @media (max-width: 420px) {
   .app-main {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+  .right-rail {
     padding-left: 12px;
     padding-right: 12px;
   }

@@ -8,6 +8,14 @@ export function LoadingState({ message = "Loading stories…" }) {
     </div>
   );
 }
+export function LoadingProfileState({ message = "Loading Profile…" }) {
+  return (
+    <div className="loading-state">
+      <span className="loading-spinner" />
+      {message}
+    </div>
+  );
+}
 
 export function EmptyState({
   title = "No posts found",
