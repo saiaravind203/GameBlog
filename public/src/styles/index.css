@@ -89,13 +89,20 @@ button {
   height: 100vh;
   height: 100dvh;
   min-height: 0;
-  overflow: hidden;
+  overflow-y: auto;
+  scrollbar-width: none;
   background: var(--sidebar);
   border-right: 1px solid var(--line);
   padding: 27px 17px 17px;
   display: flex;
   flex-direction: column;
   z-index: 3;
+}
+.sidebar::-webkit-scrollbar {
+  display: none;
+}
+.sidebar > :not(.sidebar-spacer) {
+  flex-shrink: 0;
 }
 .brand {
   display: flex;
@@ -319,6 +326,7 @@ html:not(.dark) .sidebar-promo {
 
 .app-main {
   grid-column: 2;
+  grid-row: 1;
   min-width: 0;
   min-height: 100vh;
   min-height: 100dvh;
@@ -365,26 +373,15 @@ html:not(.dark) .sidebar-promo {
   max-width: 1050px;
 }
 .right-rail {
-  position: fixed;
-  top: 0;
-  right: 0;
   grid-column: 3;
-  width: 286px;
-  height: 100vh;
-  height: 100dvh;
-  min-height: 0;
-  overflow-x: hidden;
-  overflow-y: auto;
+  grid-row: 1;
+  min-width: 0;
   border-left: 1px solid var(--line);
   background: color-mix(in srgb, var(--panel) 55%, var(--page));
   padding: 116px 21px 28px;
   display: flex;
   flex-direction: column;
   gap: 15px;
-}
-.right-rail > * {
-  flex: 0 0 auto;
-  min-width: 0;
 }
 .site-footer {
   width: 100%;
@@ -546,6 +543,7 @@ html:not(.dark) .sidebar-promo {
 }
 
 .hero-banner {
+  container-type: inline-size;
   min-height: 325px;
   overflow: hidden;
   position: relative;
@@ -667,6 +665,40 @@ html:not(.dark) .sidebar-promo {
   height: 400px;
   background: #8057df24;
   filter: blur(70px);
+}
+@container (max-width: 45rem) {
+  .hero-copy p {
+    max-width: 270px;
+  }
+  .hero-art {
+    width: 150px;
+    height: 140px;
+    top: auto;
+    bottom: -22px;
+    right: 0;
+    transform: none;
+    opacity: 0.65;
+  }
+  .hero-controller {
+    width: 91px;
+    height: 58px;
+    border-radius: 19px 19px 27px 27px;
+  }
+  .hero-controller > svg {
+    width: 48px;
+    height: 48px;
+  }
+  .orbit-one {
+    width: 125px;
+    height: 80px;
+  }
+  .orbit-two {
+    width: 160px;
+    height: 106px;
+  }
+  .hero-art-label {
+    display: none;
+  }
 }
 .section-heading {
   display: flex;
@@ -1827,7 +1859,6 @@ html:not(.dark) .sidebar-promo {
     font-size: 11px;
   }
   .right-rail {
-    padding: 50px 15px 16px;
     gap: 10px;
   }
   .right-rail .rail-card {
@@ -1908,7 +1939,6 @@ html:not(.dark) .sidebar-promo {
     display: none;
   }
   .right-rail {
-    padding: 98px 12px 12px;
     gap: 8px;
   }
   .right-rail .rail-card,
@@ -1938,9 +1968,6 @@ html:not(.dark) .sidebar-promo {
   .sidebar-promo h3 {
     font-size: 11px;
   }
-  .right-rail {
-    padding-top: 10px;
-  }
   .right-rail .tags-rail {
     display: none;
   }
@@ -1960,13 +1987,13 @@ html:not(.dark) .sidebar-promo {
     grid-row: 1;
   }
   .right-rail {
-    position: static;
-    width: min(100%, 1050px);
-    height: auto;
-    max-height: none;
-    overflow: visible;
+    grid-column: 2;
+    grid-row: 2;
+    justify-self: center;
+    width: 100%;
+    max-width: 1050px;
     padding: 24px 31px 32px;
-    margin: 24px auto 0;
+    margin-top: 24px;
     border-top: 1px solid var(--line);
     border-left: 0;
     background: transparent;
@@ -2033,35 +2060,6 @@ html:not(.dark) .sidebar-promo {
   }
   .hero-copy p {
     max-width: 270px;
-  }
-  .hero-art {
-    width: 150px;
-    height: 140px;
-    top: auto;
-    bottom: -22px;
-    right: 0;
-    transform: none;
-    opacity: 0.65;
-  }
-  .hero-controller {
-    width: 91px;
-    height: 58px;
-    border-radius: 19px 19px 27px 27px;
-  }
-  .hero-controller > svg {
-    width: 48px;
-    height: 48px;
-  }
-  .orbit-one {
-    width: 125px;
-    height: 80px;
-  }
-  .orbit-two {
-    width: 160px;
-    height: 106px;
-  }
-  .hero-art-label {
-    display: none;
   }
   .section-heading {
     margin-top: 24px;
