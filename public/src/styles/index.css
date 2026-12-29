@@ -2315,3 +2315,17 @@ p,
     display: none;
   }
 }
+
+/* When blocks are hidden, center what is left (auto margins never clip on overflow) */
+
+@media (max-height: 860px) and (min-width: 1024px) {
+  .right-rail {
+    padding-top: 16px;
+    padding-bottom: 16px;
+  }
+  .right-rail::before,
+  .right-rail::after {
+    content: "";
+    margin: auto;
+  }
+}
